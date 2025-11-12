@@ -5,7 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.navigation.Navigation
+import androidx.navigation.findNavController
 import com.example.ejercicionavigationcomponent.databinding.FragmentSegundoBinding
 
 class Segundo : Fragment() {
@@ -23,12 +23,14 @@ class Segundo : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val navegadorControlador = Navigation.findNavController(view)
+        val navegadorControlador = view.findNavController()
 
         val argumentos = SegundoArgs.fromBundle(requireArguments())
+        val persona = argumentos.persona
 
-        binding.textViewTexto.text = "El texto es: " + argumentos.texto
-        binding.textViewNumero.text = "El número es: " + argumentos.textoNumero
+        binding.textViewNombre.text = persona.nombre
+        binding.textViewApellidos.text = persona.apellidos
+        binding.textViewTelefono.text = persona.telefono
 
         val accion = SegundoDirections.actionSegundoToTercero()
 

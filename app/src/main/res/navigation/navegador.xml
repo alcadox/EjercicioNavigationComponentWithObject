@@ -22,8 +22,9 @@
         <action
             android:id="@+id/action_segundo_to_tercero"
             app:destination="@id/tercero" />
-        <argument android:name="texto" />
-        <argument android:name="textoNumero" />
+        <argument
+            android:name="persona"
+            app:argType="com.example.ejercicionavigationcomponent.Persona" />
     </fragment>
     <fragment
         android:id="@+id/tercero"
